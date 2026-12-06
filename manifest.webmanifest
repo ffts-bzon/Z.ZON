@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "Z.ZON — Visual Design Studio",
+  "short_name": "Z.ZON",
+  "description": "A visual design studio.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#111111",
+  "theme_color": "#171717",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
