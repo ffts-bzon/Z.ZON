@@ -412,14 +412,7 @@ addEventListener('keydown',ev=>{
  else if(sel&&ev.key.startsWith('Arrow')){ev.preventDefault();snap();const e=cur(),s=ev.shiftKey?10:1;if(ev.key==='ArrowLeft')e.x-=s;if(ev.key==='ArrowRight')e.x+=s;if(ev.key==='ArrowUp')e.y-=s;if(ev.key==='ArrowDown')e.y+=s;all()}});
 /* export */
 function html(){const a=D.ab,L=D.els.filter(vis);
- return`<!doctype html>\n<html lang="en"><head><meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>Z.ZON export</title>\n<style>\n*{margin:0;box-sizing:border-box}\nbody{font-family:"Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif;display:block;min-height:100vh;background:#e5e5e0}\n.ab{position:relative;flex:none;margin:0 auto;width:${a.w}px;height:${a.h}px;background:${abBg(a)};overflow:hidden}\n\n${KF}\n${L.map(e=>`.e${e.id}{${css(e).split(';').join(';\n  ')}}${e.hv?`\n.e${e.id}:hover{transform:scale(1.06)}`:''}`).join('\n')}\n</style></head><body>\n<main class="ab">\n${L.map(e=>`  <div class="e${e.id}">${inner(e)}</div>`).join('\n')}\n</main>\n<script>\n(function(){var a=document.querySelector('.ab'),w=${a.w};function f(){a.style.zoom=Math.min(1,document.documentElement.clientWidth/w)}f();addEventListener('resize',f)})();\n<\/script>\n<script>
-if ("serviceWorker" in navigator && location.protocol !== "file:") {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(err => console.warn("Z.ZON offline support:", err));
-  });
-}
-</script>
-</body></html>`}
+ return`<!doctype html>\n<html lang="en"><head><meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>Z.ZON export</title>\n<style>\n*{margin:0;box-sizing:border-box}\nbody{font-family:"Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif;display:block;min-height:100vh;background:#e5e5e0}\n.ab{position:relative;flex:none;margin:0 auto;width:${a.w}px;height:${a.h}px;background:${abBg(a)};overflow:hidden}\n\n${KF}\n${L.map(e=>`.e${e.id}{${css(e).split(';').join(';\n  ')}}${e.hv?`\n.e${e.id}:hover{transform:scale(1.06)}`:''}`).join('\n')}\n</style></head><body>\n<main class="ab">\n${L.map(e=>`  <div class="e${e.id}">${inner(e)}</div>`).join('\n')}\n</main>\n<script>\n(function(){var a=document.querySelector('.ab'),w=${a.w};function f(){a.style.zoom=Math.min(1,document.documentElement.clientWidth/w)}f();addEventListener('resize',f)})();\n<\/script>\n</body></html>`}
 function svg(){const a=D.ab;let defs='',b='';
  D.els.forEach(e=>{if(!vis(e))return;const i=e.id,w=e.w,h=e.h;let f=e.gr?`url(#g${i})`:e.f1,at='';
   if(e.gr&&e.type!=='text'){const r=e.ga*Math.PI/180,x=Math.sin(r)/2,y=-Math.cos(r)/2;defs+=`<linearGradient id="g${i}" x1="${.5-x}" y1="${.5-y}" x2="${.5+x}" y2="${.5+y}"><stop offset="0" stop-color="${e.f1}"/><stop offset="1" stop-color="${e.f2}"/></linearGradient>`}
@@ -4363,5 +4356,12 @@ addEventListener('pointermove',e=>{if(dn&&e.pointerId===dn.id&&Math.hypot(e.clie
 ['pointerup','pointercancel'].forEach(n=>addEventListener(n,()=>{dn=null},true));
 window.__perf4={pause:set};
 })()}catch(x){console.error('Part 4',x)}
+</script>
+<script>
+if ("serviceWorker" in navigator && location.protocol !== "file:") {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(err => console.warn("Z.ZON offline support:", err));
+  });
+}
 </script>
 </body></html>
